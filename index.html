@@ -1,0 +1,381 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --or:#FF6B35;--or2:#FF8C42;--orl:#FFE8D6;--orp:#FFF0E6;
+  --tx:var(--color-text-primary);--txm:var(--color-text-secondary);--txs:var(--color-text-tertiary);
+  --bg:var(--color-background-primary);--bg2:var(--color-background-secondary);
+  --bd:var(--color-border-tertiary);
+}
+body{font-family:var(--font-sans);}
+.wrap{max-width:860px;margin:0 auto;padding-bottom:3rem;}
+.topbar{
+  display:flex;align-items:center;gap:12px;
+  padding:0.75rem 1rem;background:var(--bg);
+  border-bottom:0.5px solid var(--bd);
+  position:sticky;top:0;z-index:100;
+}
+.topbar-left{flex:1;min-width:0;}
+.topbar-title-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+.topbar-title{font-size:17px;font-weight:500;color:var(--tx);white-space:nowrap;}
+.topbar-tagline{font-size:12px;color:var(--or);font-weight:500;white-space:nowrap;}
+.topbar-sub{font-size:11px;color:var(--txs);margin-top:2px;}
+.bar-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.count-badge{font-size:11px;color:var(--or);background:var(--orp);padding:3px 10px;border-radius:20px;border:0.5px solid var(--orl);}
+.add-btn{font-size:11px;font-weight:500;color:#fff;background:var(--or);padding:7px 14px;border-radius:20px;border:none;cursor:pointer;white-space:nowrap;}
+.add-btn:hover{background:var(--or2);}
+.filter-bar{
+  padding:0.6rem 1rem;background:var(--bg);
+  border-bottom:0.5px solid var(--bd);
+  position:sticky;top:61px;z-index:90;
+}
+.filter-label{font-size:10px;color:var(--txs);margin-bottom:5px;letter-spacing:0.08em;text-transform:uppercase;}
+.filter-scroll{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.filter-scroll::-webkit-scrollbar{display:none;}
+.fbtn{
+  flex-shrink:0;font-size:11px;padding:5px 12px;border-radius:20px;
+  border:0.5px solid var(--bd);color:var(--txm);background:var(--bg2);
+  cursor:pointer;white-space:nowrap;font-family:var(--font-sans);
+  -webkit-tap-highlight-color:transparent;
+}
+.fbtn:hover{border-color:var(--or);color:var(--or);}
+.fbtn.active{background:var(--or);border-color:var(--or);color:#fff;}
+.content{padding:1rem;}
+.divider{height:0.5px;background:var(--bd);margin:1.25rem 0;}
+
+/* ── デスクトップ: 横並び ── */
+.cat-layout{display:flex;gap:1.25rem;align-items:flex-start;}
+.cat-info{width:200px;flex-shrink:0;position:sticky;top:120px;}
+.cat-cards{flex:1;}
+
+/* ── スマホ: 縦積み ── */
+@media(max-width:600px){
+  .wrap{max-width:100%;padding-bottom:4rem;}
+  .topbar{padding:0.6rem 0.875rem;}
+  .topbar-title{font-size:15px;}
+  .topbar-tagline{font-size:11px;}
+  .filter-bar{top:55px;padding:0.5rem 0.875rem;}
+  .content{padding:0.75rem;}
+  .cat-layout{flex-direction:column;gap:0.75rem;}
+  .cat-info{width:100%;position:static;}
+  .divider{margin:1rem 0;}
+  .card{border-radius:10px;padding:0.75rem 0.75rem 0.75rem 0.875rem;}
+  .card-name{font-size:13px;}
+  .ig-link{font-size:11px;padding:5px 12px;}
+  .add-btn{padding:6px 12px;font-size:11px;}
+  .modal{border-radius:14px 14px 0 0;}
+}
+
+.cat-eyebrow{font-size:10px;color:var(--or);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px;font-weight:500;display:flex;align-items:center;gap:6px;}
+.cat-count{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--orp);border:0.5px solid var(--orl);font-size:10px;color:var(--or);font-weight:500;}
+.cat-title{font-size:16px;font-weight:500;color:var(--tx);margin-bottom:4px;line-height:1.3;}
+.cat-sub{font-size:12px;color:var(--txm);line-height:1.7;}
+.cards{display:flex;flex-direction:column;gap:8px;}
+.card{
+  background:var(--bg);border:0.5px solid var(--bd);border-radius:12px;
+  padding:0.875rem 0.875rem 0.875rem 1rem;
+  position:relative;overflow:hidden;
+  transition:border-color 0.15s;
+}
+.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--or);border-radius:3px 0 0 3px;}
+.card:hover{border-color:var(--or);}
+.card-inner{display:flex;align-items:center;gap:10px;}
+.card-num{font-size:10px;color:var(--or);width:16px;text-align:center;flex-shrink:0;opacity:0.6;}
+.card-body{flex:1;min-width:0;}
+.card-name{font-size:14px;font-weight:500;color:var(--tx);margin-bottom:5px;}
+.card-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;}
+.tag{font-size:10px;color:var(--or);background:var(--orl);padding:2px 8px;border-radius:20px;}
+.ig-link{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11px;color:#fff;background:var(--or);
+  padding:6px 13px;border-radius:20px;text-decoration:none;font-weight:500;
+  -webkit-tap-highlight-color:transparent;
+}
+.ig-link:hover{background:var(--or2);}
+.del-btn{flex-shrink:0;width:28px;height:28px;border-radius:50%;border:0.5px solid var(--bd);background:var(--bg2);color:var(--txs);cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;}
+.del-btn:hover{border-color:var(--or);color:var(--or);}
+.empty{padding:2rem;text-align:center;color:var(--txs);font-size:13px;}
+
+/* ── モーダル ── */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:200;display:flex;align-items:flex-end;justify-content:center;}
+.modal{width:100%;max-width:540px;background:var(--bg);border-radius:16px 16px 0 0;border:0.5px solid var(--bd);max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.modal-handle{width:36px;height:4px;border-radius:2px;background:var(--bd);margin:10px auto 0;}
+.modal-head{padding:1rem 1.25rem 0.875rem;border-bottom:0.5px solid var(--bd);display:flex;align-items:center;justify-content:space-between;}
+.modal-title{font-size:15px;font-weight:500;color:var(--tx);}
+.modal-close{width:28px;height:28px;border-radius:50%;border:0.5px solid var(--bd);background:var(--bg2);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;color:var(--txm);}
+.modal-body{padding:1rem 1.25rem 1.5rem;}
+.slbl{font-size:10px;color:var(--or);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;font-weight:500;}
+.url-wrap{position:relative;}
+.url-input{width:100%;padding:10px 36px 10px 12px;border:0.5px solid var(--bd);border-radius:10px;font-size:14px;background:var(--bg2);color:var(--tx);font-family:var(--font-sans);outline:none;}
+.url-input:focus{border-color:var(--or);}
+.url-clr{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--txs);cursor:pointer;font-size:14px;padding:4px;}
+.preview{margin-top:8px;padding:8px 12px;background:var(--orp);border:0.5px solid var(--orl);border-radius:8px;display:none;}
+.preview.show{display:block;}
+.preview-lbl{font-size:10px;color:var(--or);margin-bottom:2px;}
+.preview-name{font-size:15px;font-weight:500;color:var(--tx);}
+.info-box{padding:8px 12px;background:var(--orp);border:0.5px solid var(--orl);border-radius:8px;margin-bottom:10px;}
+.info-name{font-size:13px;font-weight:500;color:var(--tx);margin-bottom:2px;}
+.info-note{font-size:11px;color:var(--txm);}
+.cat-grid{display:flex;flex-direction:column;gap:5px;}
+.cchk{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:8px;border:0.5px solid var(--bd);background:var(--bg2);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;}
+.cchk:hover{border-color:var(--or);}
+.cchk.sel{border-color:var(--or);background:var(--orp);}
+.cbox{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cchk.sel .cbox{background:var(--or);border-color:var(--or);}
+.ccheck{display:none;font-size:10px;color:#fff;font-weight:500;}
+.cchk.sel .ccheck{display:block;}
+.clbl{font-size:12px;color:var(--txm);flex:1;}
+.cbadge{font-size:10px;color:var(--or);background:var(--orp);padding:1px 6px;border-radius:10px;}
+.selcount{margin-top:6px;font-size:11px;color:var(--txs);text-align:right;}
+.confirm-card{padding:0.875rem 0.875rem 0.875rem 1rem;background:var(--orp);border:0.5px solid var(--orl);border-left:3px solid var(--or);border-radius:0 10px 10px 0;margin-bottom:1rem;}
+.confirm-name{font-size:15px;font-weight:500;color:var(--tx);margin-bottom:6px;}
+.confirm-cats{display:flex;flex-wrap:wrap;gap:4px;}
+.confirm-tag{font-size:11px;color:#fff;background:var(--or);padding:3px 10px;border-radius:20px;}
+.btn-row{display:flex;gap:8px;margin-top:1rem;}
+.btn-p{flex:1;padding:12px;border-radius:25px;border:none;cursor:pointer;font-size:13px;font-weight:500;color:#fff;background:var(--or);font-family:var(--font-sans);}
+.btn-p:disabled{opacity:0.35;cursor:not-allowed;}
+.btn-p:hover:not(:disabled){background:var(--or2);}
+.btn-s{padding:12px 16px;border-radius:25px;border:0.5px solid var(--bd);background:var(--bg2);font-size:13px;font-weight:500;color:var(--txm);cursor:pointer;font-family:var(--font-sans);}
+.btn-s:hover{border-color:var(--or);color:var(--or);}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--tx);color:var(--bg);padding:9px 20px;border-radius:25px;font-size:12px;font-weight:500;z-index:999;transition:transform 0.3s;white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.step{display:none;}.step.on{display:block;}
+</style>
+
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const CATS=[
+  {id:'male-under30',label:'30代以下・男性',title:'30代以下 男性',sub:'若い世代の男性へ向けた発信。トレンド感・スピード感・自己成長がキーワード。',accounts:[
+    {name:'@riku_ai__',tags:['#AI副業','#若手男性']},
+    {name:'@aoi_ai_gpt',tags:['#ChatGPT','#男性向け']},
+    {name:'@itota_ai',tags:['#AI発信','#男性向け']},
+    {name:'@tacos_jp8',tags:['#副業','#若手男性']},
+    {name:'@asahi_insta22',tags:['#インスタ運用','#若手男性']},
+  ]},
+  {id:'female-under30',label:'30代以下・女性',title:'30代以下 女性',sub:'若い女性へ向けた発信。共感・ライフスタイル・憧れの世界観が軸。',accounts:[
+    {name:'@yui_ai_life',tags:['#AI×ライフスタイル','#女性向け']},
+    {name:'@risa_ai_insta',tags:['#AIインスタ運用','#女性向け']},
+    {name:'@mikimiki1021',tags:['#Canva×AI','#トレンド発信']},
+    {name:'@miyu_ai_insta',tags:['#AI副業','#女性向け']},
+  ]},
+  {id:'male-30to50',label:'30〜50代・男性',title:'30〜50代 男性',sub:'本業を持つ働き盛りの男性。時短・副業・資産形成への強い関心。',accounts:[
+    {name:'@yuta_chatgpt',tags:['#会社員','#圧倒的時短']},
+    {name:'@shu_ai_skill',tags:['#会社員','#圧倒的時短']},
+    {name:'@kyoheiai',tags:['#会社員','#圧倒的時短']},
+    {name:'@takumu_ai_sns',tags:['#会社員','#圧倒的時短']},
+    {name:'@takuma.ai.excel',tags:['#Excel×AI','#業務効率化']},
+    {name:'@bon_ai_free',tags:['#無料AIツール','#時短']},
+    {name:'@n1.insta.fukugyo',tags:['#副業','#会社員']},
+    {name:'@ai_side_hustle_',tags:['#バズ動画','#AI副業']},
+    {name:'@yamato_ai_2026',tags:['#AI副業','#スピード感']},
+    {name:'@sinzi_ai_sns',tags:['#SNS×AI','#副業']},
+    {name:'@y__fixer',tags:['#物販×AI','#副業']},
+  ]},
+  {id:'female-30to50',label:'30〜50代・女性',title:'30〜50代 女性',sub:'家事・育児・仕事を両立する女性。安心感と実用性が刺さる。',accounts:[
+    {name:'@mikimiki1021',tags:['#Canva×AI','#子育て中']},
+    {name:'@yui_ai_life',tags:['#AI×ライフスタイル','#実用的']},
+    {name:'@risa_ai_insta',tags:['#AIインスタ','#女性向け']},
+    {name:'@mio_ai_insta_',tags:['#AI副業','#女性向け']},
+  ]},
+  {id:'male-over50',label:'50代以上・男性',title:'50代以上 男性',sub:'定年前後の男性。セカンドキャリア・年金不安・スマホ活用への関心が高い。',accounts:[
+    {name:'@ryu_ai40',tags:['#AI×40〜50代','#セカンドキャリア']},
+    {name:'@fine_ai_consulting',tags:['#AIコンサル','#ビジネス']},
+    {name:'@bon_ai_free',tags:['#無料AIツール','#初心者向け']},
+    {name:'@mitsu_ai_vison',tags:['#会社員','#圧倒的時短']},
+  ]},
+  {id:'female-over50',label:'50代以上・女性',title:'50代以上 女性',sub:'子育て後・更年期世代の女性。自分時間・健康・自己実現がテーマ。',accounts:[
+    {name:'@mikimiki1021',tags:['#Canva×AI','#シニア女性向け']},
+    {name:'@yui_ai_life',tags:['#AI×ライフ','#女性向け']},
+    {name:'@risa_ai_insta',tags:['#AIインスタ','#女性向け']},
+  ]},
+  {id:'housewife',label:'主婦（子持ち）',title:'主婦（子持ち）',sub:'外に働きに出られない・スマホだけで安全にお小遣いを稼ぎたいママ層。',accounts:[
+    {name:'@riko_insta_ai',tags:['#主婦・ママ','#スマホ完結']},
+    {name:'@yuri_insta_oni',tags:['#主婦・ママ','#スマホ完結']},
+    {name:'@yuriask.ai',tags:['#主婦・ママ','#AI副業']},
+  ]},
+  {id:'reversal',label:'人生逆転系',title:'人生逆転系（借金・底辺からの脱出）',sub:'借金・詐欺被害・人生を変えるための強い渇望がある層。現状打破への切迫感が強い。',accounts:[
+    {name:'@marketer_osaru1',tags:['#一発逆転','#最強の教育']},
+    {name:'@mikami_01_',tags:['#一発逆転','#最強の教育']},
+    {name:'@marke_hakase',tags:['#一発逆転','#論理的説得力']},
+    {name:'@sakisns_ad',tags:['#一発逆転','#論理的説得力']},
+    {name:'@reo_sns',tags:['#一発逆転','#強烈なコピー']},
+    {name:'@misawo0930',tags:['#一発逆転','#強烈なコピー']},
+    {name:'@hayate_ai_fukugyo',tags:['#AI副業','#逆転思考']},
+  ]},
+  {id:'buyresell',label:'物販系',title:'物販系',sub:'せどり・転売・Amazon・メルカリなど物販で稼ぎたい層。実績と再現性が重要。',accounts:[
+    {name:'@miki_furima_teacher_',tags:['#フリマ物販','#メルカリ']},
+    {name:'@erika.setoyama.official',tags:['#メルカリ塾','#物販スクール']},
+    {name:'@cocochan_mamawork',tags:['#おうち物販','#ママ向け']},
+  ]},
+];
+
+let activeFilter='all';
+let modalOpen=false;
+let modalStep=1;
+let mHandle='';
+let mCats=[];
+let addedAccts={};
+
+function totalCount(){return CATS.reduce((s,c)=>s+c.accounts.length+(addedAccts[c.id]||[]).length,0);}
+function getAccounts(id){return[...CATS.find(c=>c.id===id).accounts,...(addedAccts[id]||[])];}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+function deleteAdded(catId,name){
+  if(!addedAccts[catId])return;
+  addedAccts[catId]=addedAccts[catId].filter(a=>a.name!==name);
+  render();toast(name+' を削除しました');
+}
+
+function addAccount(){
+  if(!mHandle||mCats.length===0)return;
+  mCats.forEach(id=>{
+    if(!addedAccts[id])addedAccts[id]=[];
+    const tag='#'+CATS.find(c=>c.id===id).label.replace(/[・\s]/g,'');
+    addedAccts[id].push({name:mHandle,tags:[tag],added:true});
+  });
+  modalOpen=false;render();
+  toast(mHandle+' を追加しました');
+}
+
+function parseHandle(v){
+  v=v.trim();
+  const m=v.match(/instagram\.com\/([a-zA-Z0-9._]+)/);
+  if(m)return'@'+m[1].replace(/\/$/,'');
+  if(/^@[a-zA-Z0-9._]+$/.test(v))return v;
+  if(/^[a-zA-Z0-9._]+$/.test(v)&&v.length>1)return'@'+v;
+  return null;
+}
+
+function render(){
+  const app=document.getElementById('app');
+  const filtered=activeFilter==='all'?CATS:CATS.filter(c=>c.id===activeFilter);
+  const total=totalCount();
+
+  const filterBtns=[
+    '<button class="fbtn'+(activeFilter==='all'?' active':'')+'" onclick="activeFilter=\'all\';render()">すべて</button>',
+    ...CATS.map(c=>'<button class="fbtn'+(activeFilter===c.id?' active':'')+'" onclick="activeFilter=\''+c.id+'\';render()">'+c.label+'</button>')
+  ].join('');
+
+  const sections=filtered.map((cat,i)=>{
+    const accs=getAccounts(cat.id);
+    const cards=accs.length?accs.map((a,j)=>`
+      <div class="card">
+        <div class="card-inner">
+          <span class="card-num">${String(j+1).padStart(2,'0')}</span>
+          <div class="card-body">
+            <div class="card-name">${a.name}</div>
+            <div class="card-tags">${a.tags.map(t=>'<span class="tag">'+t+'</span>').join('')}</div>
+            <a class="ig-link" href="https://www.instagram.com/${a.name.replace('@','')}" target="_blank">Instagram を見る</a>
+          </div>
+          ${a.added?`<button class="del-btn" onclick="deleteAdded('${cat.id}','${a.name}')">✕</button>`:''}
+        </div>
+      </div>`).join(''):'<div class="empty">アカウントを追加予定</div>';
+
+    return`${i>0?'<div class="divider"></div>':''}
+    <div data-cat="${cat.id}">
+      <div class="cat-layout">
+        <div class="cat-info">
+          <div class="cat-eyebrow">${cat.label}<span class="cat-count">${accs.length}</span></div>
+          <div class="cat-title">${cat.title}</div>
+          <div class="cat-sub">${cat.sub}</div>
+        </div>
+        <div class="cards">${cards}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const modalHTML=modalOpen?`
+    <div class="modal-bg" onclick="if(event.target===this){modalOpen=false;render();}">
+      <div class="modal">
+        <div class="modal-handle"></div>
+        <div class="modal-head">
+          <span class="modal-title">${modalStep===1?'アカウントを追加':modalStep===2?'カテゴリを選択':'確認'}</span>
+          <button class="modal-close" onclick="modalOpen=false;render()">✕</button>
+        </div>
+        <div class="modal-body">
+          ${modalStep===1?`
+            <div class="slbl">STEP 1 — URL または @ハンドルを入力</div>
+            <div class="url-wrap">
+              <input class="url-input" id="urlIn" type="text" placeholder="https://www.instagram.com/username/" value="${mHandle}"
+                oninput="mHandle=parseHandle(this.value)||'';document.getElementById('nxt1').disabled=!mHandle;const p=document.getElementById('prev');if(mHandle){p.classList.add('show');p.querySelector('.preview-name').textContent=mHandle;}else{p.classList.remove('show');}" />
+              <button class="url-clr" onclick="mHandle='';document.getElementById('urlIn').value='';document.getElementById('nxt1').disabled=true;document.getElementById('prev').classList.remove('show');">✕</button>
+            </div>
+            <div class="preview${mHandle?' show':''}" id="prev">
+              <div class="preview-lbl">認識されたアカウント</div>
+              <div class="preview-name">${mHandle}</div>
+            </div>
+            <div class="btn-row">
+              <button class="btn-p" id="nxt1" ${!mHandle?'disabled':''} onclick="modalStep=2;render()">次へ → カテゴリを選択</button>
+            </div>
+          `:''}
+          ${modalStep===2?`
+            <div class="slbl">STEP 2 — カテゴリを選択（最大3つ）</div>
+            <div class="info-box">
+              <div class="info-name">${mHandle}</div>
+              <div class="info-note">カテゴリは最大3つまで選択できます</div>
+            </div>
+            <div class="cat-grid">
+              ${CATS.map(c=>`
+                <div class="cchk${mCats.includes(c.id)?' sel':''}" onclick="
+                  const idx=mCats.indexOf('${c.id}');
+                  if(idx>-1){mCats.splice(idx,1);}
+                  else if(mCats.length<3){mCats.push('${c.id}');}
+                  render();">
+                  <div class="cbox"><span class="ccheck">✓</span></div>
+                  <span class="clbl">${c.label}</span>
+                  <span class="cbadge">${getAccounts(c.id).length}</span>
+                </div>`).join('')}
+            </div>
+            <div class="selcount">選択中: <strong>${mCats.length}</strong> / 3</div>
+            <div class="btn-row">
+              <button class="btn-s" onclick="modalStep=1;render()">← 戻る</button>
+              <button class="btn-p" ${mCats.length===0?'disabled':''} onclick="modalStep=3;render()">確認へ →</button>
+            </div>
+          `:''}
+          ${modalStep===3?`
+            <div class="slbl">STEP 3 — 内容を確認して追加</div>
+            <div class="confirm-card">
+              <div class="confirm-name">${mHandle}</div>
+              <div class="confirm-cats">${mCats.map(id=>'<span class="confirm-tag">'+CATS.find(c=>c.id===id).label+'</span>').join('')}</div>
+            </div>
+            <div class="btn-row">
+              <button class="btn-s" onclick="modalStep=2;render()">← 戻る</button>
+              <button class="btn-p" onclick="addAccount()">追加する</button>
+            </div>
+          `:''}
+        </div>
+      </div>
+    </div>`:'';
+
+  app.innerHTML=`
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-title-row">
+          <span class="topbar-title">TTP DATABASE</span>
+          <span class="topbar-tagline">最短で伸ばす！</span>
+        </div>
+        <div class="topbar-sub">属性別お手本アカウント</div>
+      </div>
+      <div class="bar-right">
+        <span class="count-badge">${total} accounts</span>
+        <button class="add-btn" onclick="modalOpen=true;modalStep=1;mHandle='';mCats=[];render()">+ 追加</button>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <div class="filter-label">カテゴリで絞り込む</div>
+      <div class="filter-scroll">${filterBtns}</div>
+    </div>
+    <div class="content">${sections}</div>
+    ${modalHTML}
+  `;
+}
+
+render();
+</script>
